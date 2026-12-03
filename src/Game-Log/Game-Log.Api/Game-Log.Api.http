@@ -1,0 +1,11 @@
+@Game_Log.Api_HostAddress = http://localhost:5090
+
+GET {{Game_Log.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Game_Log.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

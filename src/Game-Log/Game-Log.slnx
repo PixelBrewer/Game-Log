@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Game-Log.Api/Game-Log.Api.csproj" />
+  <Project Path="Game-Log.Core/Game-Log.Core.csproj" />
+  <Project Path="Game-Log.Tests/Game-Log.Tests.csproj" />
+</Solution>
