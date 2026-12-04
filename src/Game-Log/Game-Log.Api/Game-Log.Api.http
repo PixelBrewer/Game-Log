@@ -1,11 +1,47 @@
-@Game_Log.Api_HostAddress = http://localhost:5090
+@HostAddress = http://localhost:5090
+@LogEntryId = 1
 
-GET {{Game_Log.Api_HostAddress}}/openapi/v1.json
+### OpenAPI document
+
+GET {{HostAddress}}/openapi/v1.json
 Accept: application/json
 
-###
+### Get all log entries
 
-GET {{Game_Log.Api_HostAddress}}/weatherforecast/
+GET {{HostAddress}}/api/LogEntries
 Accept: application/json
 
-###
+### Get one log entry by id
+
+GET {{HostAddress}}/api/LogEntries/{{LogEntryId}}
+Accept: application/json
+
+### Create a log entry
+
+POST {{HostAddress}}/api/LogEntries
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "The Legend of Zelda: Breath of the Wild",
+  "console": "Nintendo Switch",
+  "last_played": "2026-12-03"
+}
+
+### Update a log entry
+
+PUT {{HostAddress}}/api/LogEntries/{{LogEntryId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": {{LogEntryId}},
+  "name": "The Legend of Zelda: Tears of the Kingdom",
+  "console": "Nintendo Switch",
+  "last_played": "2026-12-04"
+}
+
+### Delete a log entry
+
+DELETE {{HostAddress}}/api/LogEntries/{{LogEntryId}}
+Accept: application/json

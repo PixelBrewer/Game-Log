@@ -8,6 +8,26 @@ public class GameLogDbContext(DbContextOptions<GameLogDbContext> options) : DbCo
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<LogEntry>().ToTable("example");
+        modelBuilder.Entity<LogEntry>(entity =>
+        {
+            entity.ToTable("example");
+
+            entity.HasKey(logEntry => logEntry.Id);
+
+            entity.Property(logEntry => logEntry.Id)
+                .HasColumnName("id");
+
+            entity.Property(logEntry => logEntry.Name)
+                .HasColumnName("name")
+                .IsRequired();
+
+            entity.Property(logEntry => logEntry.Console)
+                .HasColumnName("console")
+                .IsRequired();
+
+            entity.Property(logEntry => logEntry.LastPlayed)
+                .HasColumnName("last_played")
+                .IsRequired();
+        });
     }
 }
