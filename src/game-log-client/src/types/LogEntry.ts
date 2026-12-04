@@ -1,6 +1,6 @@
 export type LogEntry = {
-  Id: number;
-  Name: string;
-  Console: string;
-  LastPlayed: Date;
+  id: number;
+  name: string;
+  console: string;
+  last_played: Date;
 };
