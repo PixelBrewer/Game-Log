@@ -1,4 +1,4 @@
-import type { LogEntry } from "../types/LogEntry";
+import type { LogEntry } from "@/types/LogEntry";
 
 const BASE_URL = "/api/logentries";
 export async function getLogEntries(signal?: AbortSignal): Promise<LogEntry[]> {
