@@ -32,3 +32,48 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
       - run: bun run build
+  deploy:
+    needs: [api, client]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy-production
+    env:
+      TARGET: deploy@games.pixelbrewer.dev
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Build API
+        run: dotnet publish src/Game-Log/Game-Log.Api -c Release -o publish
+
+      - name: Build client
+        working-directory: src/game-log-client
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Deploy
+        run: |
+          rsync -rtz --delete-after publish/ "$TARGET:/opt/game-log/api/"
+          ssh "$TARGET" 'sudo /usr/bin/systemctl restart game-log-api'
+          rsync -rtz --delete-after src/game-log-client/dist/ "$TARGET:/var/www/games/"
+
+      - name: Check the live API
+        run: curl -fsS --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null https://games.pixelbrewer.dev/api/logentries
