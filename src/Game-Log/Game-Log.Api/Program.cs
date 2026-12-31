@@ -11,7 +11,7 @@ public class Program
             var builder = WebApplication.CreateBuilder(args);
         
             builder.Services.AddDbContext<GameLogDbContext>(options =>
-                options.UseNpgsql(builder.Configuration.GetConnectionString("LocalConnection")));
+                options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddScoped<ILogEntryService, LogEntryService>();
 
             // Add services to the container.
