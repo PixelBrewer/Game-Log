@@ -61,3 +61,6 @@ nunit-*.xml
 
 # Mac specific files
 .DS_Store
+
+# DotSettings
+*.DotSettings.user
