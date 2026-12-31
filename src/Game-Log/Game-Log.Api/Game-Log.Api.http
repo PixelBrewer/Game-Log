@@ -23,8 +23,8 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "name": "The Legend of Zelda: Breath of the Wild",
-  "console": "Nintendo Switch",
+  "name": "Hollow Knight",
+  "console": "PS5",
   "last_played": "2026-12-03"
 }
 
