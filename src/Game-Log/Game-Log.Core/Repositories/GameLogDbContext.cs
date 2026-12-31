@@ -10,7 +10,7 @@ public class GameLogDbContext(DbContextOptions<GameLogDbContext> options) : DbCo
     {
         modelBuilder.Entity<LogEntry>(entity =>
         {
-            entity.ToTable("example");
+            entity.ToTable("games");
 
             entity.HasKey(logEntry => logEntry.Id);
 
