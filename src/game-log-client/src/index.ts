@@ -1,7 +1,7 @@
 import { serve } from "bun";
 import index from "@/index.html";
 
-const ORIGIN : string = process.env.API_ORIGIN ?? "http://localhost:5090"
+const ORIGIN = process.env.API_ORIGIN ?? "http://localhost:5090";
 
 const server = serve({
   routes: {
